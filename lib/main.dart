@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:style_hub/constants/string_const.dart';
+import 'package:style_hub/routing/router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -8,15 +9,15 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: StringConst.appTitle,
       theme: ThemeData(
         brightness: .light
       ),
-      home: Scaffold(body: Center(child: Text("StyleHub Shopping App"),),)
+      builder: (ctx, child) => child!,
+      routerConfig: router,
     );
   }
 }
