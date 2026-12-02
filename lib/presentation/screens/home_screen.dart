@@ -9,11 +9,92 @@ import 'package:style_hub/core/app_textstyles.dart';
 import 'package:style_hub/core/asset_res.dart';
 import 'package:style_hub/core/models/category_model.dart';
 import 'package:style_hub/core/models/product_model.dart';
+import 'package:style_hub/core/motion_constants.dart';
 import 'package:style_hub/presentation/widgets/circle_avatar_image.dart';
+import 'package:style_hub/presentation/widgets/pressable_scale.dart';
 import 'package:style_hub/routing/router.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _headerFade;
+  late final Animation<Offset> _headerSlide;
+  late final Animation<double> _searchFade;
+  late final Animation<Offset> _searchSlide;
+  late final Animation<double> _promoFade;
+  late final Animation<Offset> _promoSlide;
+  late final Animation<double> _popularFade;
+  late final Animation<Offset> _popularSlide;
+  late final Animation<double> _categoriesFade;
+  late final Animation<Offset> _categoriesSlide;
+  late final Animation<double> _gridFade;
+  late final Animation<Offset> _gridSlide;
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: MotionConstants.homeEntrance,
+    );
+    _headerFade = _fade(0.00, 0.30);
+    _headerSlide = _slide(0.00, 0.30);
+    _searchFade = _fade(0.10, 0.40);
+    _searchSlide = _slide(0.10, 0.40);
+    _promoFade = _fade(0.20, 0.50);
+    _promoSlide = _slide(0.20, 0.50);
+    _popularFade = _fade(0.30, 0.55);
+    _popularSlide = _slide(0.30, 0.55);
+    _categoriesFade = _fade(0.38, 0.65);
+    _categoriesSlide = _slide(0.38, 0.65);
+    _gridFade = _fade(0.48, 0.85);
+    _gridSlide = _slide(0.48, 0.85);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+    } else {
+      _controller.forward();
+    }
+  }
+
+  Animation<double> _fade(double begin, double end) {
+    return CurvedAnimation(
+      parent: _controller,
+      curve: Interval(begin, end, curve: MotionConstants.uiCurve),
+    );
+  }
+
+  Animation<Offset> _slide(double begin, double end) {
+    return Tween<Offset>(
+      begin: MotionConstants.entranceSlideOffset,
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Interval(begin, end, curve: MotionConstants.uiCurve),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +110,16 @@ class HomeScreen extends StatelessWidget {
               Column(
                 spacing: 17,
                 children: [
-                  _buildHeader(),
-                  _buildSearchRow(),
+                  _buildAnimated(
+                    fade: _headerFade,
+                    slide: _headerSlide,
+                    child: _buildHeader(),
+                  ),
+                  _buildAnimated(
+                    fade: _searchFade,
+                    slide: _searchSlide,
+                    child: _buildSearchRow(),
+                  ),
                 ],
               ),
               Expanded(
@@ -41,10 +130,26 @@ class HomeScreen extends StatelessWidget {
                       spacing: 16,
                       crossAxisAlignment: .stretch,
                       children: [
-                        _buildPromoCard(),
-                        _buildPopularHeader(),
-                        _buildCategories(),
-                        _buildProductGrid(context, popularProducts),
+                        _buildAnimated(
+                          fade: _promoFade,
+                          slide: _promoSlide,
+                          child: _buildPromoCard(),
+                        ),
+                        _buildAnimated(
+                          fade: _popularFade,
+                          slide: _popularSlide,
+                          child: _buildPopularHeader(),
+                        ),
+                        _buildAnimated(
+                          fade: _categoriesFade,
+                          slide: _categoriesSlide,
+                          child: _buildCategories(),
+                        ),
+                        _buildAnimated(
+                          fade: _gridFade,
+                          slide: _gridSlide,
+                          child: _buildProductGrid(context, popularProducts),
+                        ),
                       ],
                     ),
                   ],
@@ -54,6 +159,17 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildAnimated({
+    required Animation<double> fade,
+    required Animation<Offset> slide,
+    required Widget child,
+  }) {
+    return FadeTransition(
+      opacity: fade,
+      child: SlideTransition(position: slide, child: child),
     );
   }
 
@@ -167,7 +283,6 @@ class HomeScreen extends StatelessWidget {
                       borderRadius: .circular(15),
                     ),
                     padding: .symmetric(horizontal: 20, vertical: 8),
-                    //promo.ctaLabel
                     child: Text(promo.ctaLabel, style: AppTextStyles.buyNow,),
                   ),
                 ],
@@ -238,18 +353,25 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildProductCard(BuildContext context, ProductModel product) {
-    return GestureDetector(
+    final image = product.isAssetImg
+        ? Image.asset(product.imageAsset, fit: .cover)
+        : Image.network(product.imageAsset, fit: .cover);
+
+    return PressableScale(
       onTap: () => context.push('${NamedRoutes.productDetail.routeName}/${product.id}'),
       child: ClipRRect(
         borderRadius: .circular(NumberConstant.productCardRadius),
         child: Stack(
           fit: .expand,
           children: [
-            ColoredBox(color: AppColors.productCardBg,),
-            if(product.isAssetImg)
-              Image.asset(product.imageAsset, fit: .cover,)
-            else
-              Image.network(product.imageAsset, fit: .cover,),
+            const ColoredBox(color: AppColors.productCardBg),
+            Hero(
+              tag: 'product-image-${product.id}',
+              child: Material(
+                type: .transparency,
+                child: image,
+              ),
+            ),
             Positioned(
               left: 14,
               right: 10,

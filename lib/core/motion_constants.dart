@@ -5,6 +5,7 @@ class MotionConstants {
   static const Duration standard = Duration(milliseconds: 300);
   static const Duration entrance = Duration(milliseconds: 450);
   static const Duration welcomeEntrance = Duration(milliseconds: 750);
+  static const Duration homeEntrance = Duration(milliseconds: 700);
 
   static const Curve uiCurve = Curves.easeOutCubic;
 
