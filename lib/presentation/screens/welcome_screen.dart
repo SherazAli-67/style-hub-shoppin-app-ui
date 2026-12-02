@@ -79,7 +79,7 @@ class WelcomeScreen extends StatelessWidget {
           TextSpan(text: StringConst.appTitle, style: AppTextStyles.welcomeTitleAccent,),
         ],
       ),
-      textAlign: .center,
+      textAlign: .start,
     );
   }
 

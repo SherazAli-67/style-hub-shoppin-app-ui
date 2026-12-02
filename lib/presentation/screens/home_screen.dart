@@ -108,10 +108,7 @@ class HomeScreen extends StatelessWidget {
             borderRadius: .circular(NumberConstant.filterButtonRadius),
           ),
           padding: .symmetric(horizontal: 21, vertical: 16),
-          child: SvgPicture.asset(
-            AssetRes.icFilter,
-            colorFilter: .mode(AppColors.whiteColor, .srcIn),
-          ),
+          child: SvgPicture.asset(AssetRes.icFilter,),
         ),
       ],
     );
@@ -223,7 +220,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildProductCard(BuildContext context, ProductModel product) {
     return GestureDetector(
-      onTap: () => context.push('${NamedRoutes.productDetail.routeName}/${product.id}'),
+      onTap: () => context.push('${NamedRoutes.productDetail.routeName}/elegant-golden-satin-suit'),
       child: ClipRRect(
         borderRadius: .circular(NumberConstant.productCardRadius),
         child: Stack(
