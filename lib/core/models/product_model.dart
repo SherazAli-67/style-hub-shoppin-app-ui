@@ -6,6 +6,7 @@ class ProductModel {
   final String description;
   final List<String> sizes;
   final String categoryId;
+  final bool isAssetImg;
 
   const ProductModel({
     required this.id,
@@ -15,5 +16,6 @@ class ProductModel {
     required this.description,
     required this.sizes,
     required this.categoryId,
+    this.isAssetImg = false
   });
 }

@@ -9,6 +9,7 @@ class AppColors {
   static const peachMedium = Color(0xFFFCC6A6);
   static const peachSurface = Color(0xFFFFEEE6);
   static const searchFill = Color(0xFFFFF9F6);
+  static const searchBorder = Color(0xFFE8E0DB);
   static const buyNowFill = Color(0xFFF9C2A7);
   static const greyText = Color(0xFF838282);
   static const mutedGrey = Color(0xFF969696);

@@ -38,11 +38,11 @@ class _ProductDetailView extends StatelessWidget {
         fit: .expand,
         children: [
           Positioned.fill(
-            child: Image.asset(
-              product.id == 'elegant-golden-satin-suit' ? AssetRes.productDetailHero : product.imageAsset,
+            child:
+            product.isAssetImg ? Image.asset( product.imageAsset,
               fit: .cover,
-              alignment: .topCenter,
-            ),
+              alignment: .topCenter,)
+                : Image.network(product.imageAsset, fit: .cover, alignment: .center),
           ),
           Positioned.fill(
             child: DecoratedBox(

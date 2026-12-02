@@ -29,9 +29,10 @@ class AppTextStyles {
 
   static const homeGreeting = TextStyle(
     fontFamily: StringConst.appFontFamily,
-    fontWeight: .w500,
+    fontWeight: .w600,
     fontSize: 20,
     color: AppColors.blackColor,
+    height: 1.2,
   );
 
   static const homeUserName = TextStyle(
@@ -39,6 +40,7 @@ class AppTextStyles {
     fontWeight: .w500,
     fontSize: 14,
     color: AppColors.mutedGrey,
+    height: 1.2,
   );
 
   static const searchHint = TextStyle(
@@ -46,6 +48,7 @@ class AppTextStyles {
     fontWeight: .w500,
     fontSize: 14,
     color: AppColors.mutedGrey,
+    height: 1.2,
   );
 
   static const promoTitle = TextStyle(
@@ -53,13 +56,15 @@ class AppTextStyles {
     fontWeight: .w600,
     fontSize: 22,
     color: AppColors.blackColor,
+    height: 1.2,
   );
 
   static const promoSubtitle = TextStyle(
     fontFamily: StringConst.appFontFamily,
-    fontWeight: .w600,
+    fontWeight: .w500,
     fontSize: 14,
     color: AppColors.promoSubtitle,
+    height: 1.2,
   );
 
   static const buyNow = TextStyle(
@@ -67,13 +72,15 @@ class AppTextStyles {
     fontWeight: .w600,
     fontSize: 16,
     color: AppColors.primaryBrown,
+    height: 1.2,
   );
 
   static const sectionTitle = TextStyle(
     fontFamily: StringConst.appFontFamily,
-    fontWeight: .w500,
+    fontWeight: .w600,
     fontSize: 24,
     color: AppColors.blackColor,
+    height: 1.2,
   );
 
   static const seeAll = TextStyle(
@@ -83,6 +90,7 @@ class AppTextStyles {
     color: AppColors.primaryBrown,
     decoration: .underline,
     decorationColor: AppColors.primaryBrown,
+    height: 1.2,
   );
 
   static const categoryLabel = TextStyle(
@@ -90,6 +98,7 @@ class AppTextStyles {
     fontWeight: .w500,
     fontSize: 14,
     color: AppColors.blackColor,
+    height: 1.2,
   );
 
   static const productName = TextStyle(
@@ -97,13 +106,15 @@ class AppTextStyles {
     fontWeight: .w500,
     fontSize: 16,
     color: AppColors.whiteColor,
+    height: 1.2,
   );
 
   static const productPrice = TextStyle(
     fontFamily: StringConst.appFontFamily,
-    fontWeight: .w500,
+    fontWeight: .w600,
     fontSize: 16,
     color: AppColors.whiteColor,
+    height: 1.2,
   );
 
   static const navLabel = TextStyle(

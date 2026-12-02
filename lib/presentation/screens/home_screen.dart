@@ -17,7 +17,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final popularProducts = AppData.products.where((p) => p.id != 'elegant-golden-satin-suit').toList();
+    final popularProducts = AppData.products;
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       body: SafeArea(
@@ -26,7 +26,13 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             spacing: 17,
             children: [
-              _buildHeader(),
+              Column(
+                spacing: 17,
+                children: [
+                  _buildHeader(),
+                  _buildSearchRow(),
+                ],
+              ),
               Expanded(
                 child: ListView(
                   padding: .only(bottom: 16),
@@ -35,7 +41,6 @@ class HomeScreen extends StatelessWidget {
                       spacing: 16,
                       crossAxisAlignment: .stretch,
                       children: [
-                        _buildSearchRow(),
                         _buildPromoCard(),
                         _buildPopularHeader(),
                         _buildCategories(),
@@ -80,35 +85,48 @@ class HomeScreen extends StatelessWidget {
       spacing: 16,
       children: [
         Expanded(
-          child: Container(
+          child: DecoratedBox(
             decoration: BoxDecoration(
               color: AppColors.searchFill,
               borderRadius: .circular(NumberConstant.searchBarRadius),
+              border: .all(color: AppColors.searchBorder),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.blackColor.withValues(alpha: 0.25),
-                  blurRadius: 1,
+                  color: AppColors.blackColor.withValues(alpha: 0.12),
+                  blurRadius: 2,
                   offset: const Offset(0, 1),
                 ),
               ],
             ),
-            padding: .symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              spacing: 9,
-              children: [
-                SvgPicture.asset(AssetRes.icSearch,),
-                Text(StringConst.search, style: AppTextStyles.searchHint,),
-              ],
+            child: TextField(
+              style: AppTextStyles.searchHint.copyWith(color: AppColors.blackColor),
+              cursorColor: AppColors.primaryBrown,
+              decoration: InputDecoration(
+                isDense: true,
+                hintText: StringConst.search,
+                hintStyle: AppTextStyles.searchHint,
+                prefixIcon: Padding(
+                  padding: .only(left: 18, right: 10),
+                  child: SvgPicture.asset(AssetRes.icSearch,),
+                ),
+                prefixIconConstraints: const BoxConstraints(),
+                border: .none,
+                enabledBorder: .none,
+                focusedBorder: .none,
+                contentPadding: .symmetric(horizontal: 8, vertical: 16),
+              ),
             ),
           ),
         ),
-        Container(
+        DecoratedBox(
           decoration: BoxDecoration(
             color: AppColors.primaryBrown,
             borderRadius: .circular(NumberConstant.filterButtonRadius),
           ),
-          padding: .symmetric(horizontal: 21, vertical: 16),
-          child: SvgPicture.asset(AssetRes.icFilter,),
+          child: Padding(
+            padding: .symmetric(horizontal: 21, vertical: 16),
+            child: SvgPicture.asset(AssetRes.icFilter,),
+          ),
         ),
       ],
     );
@@ -220,14 +238,17 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildProductCard(BuildContext context, ProductModel product) {
     return GestureDetector(
-      onTap: () => context.push('${NamedRoutes.productDetail.routeName}/elegant-golden-satin-suit'),
+      onTap: () => context.push('${NamedRoutes.productDetail.routeName}/${product.id}'),
       child: ClipRRect(
         borderRadius: .circular(NumberConstant.productCardRadius),
         child: Stack(
           fit: .expand,
           children: [
             ColoredBox(color: AppColors.productCardBg,),
-            Image.asset(product.imageAsset, fit: .cover,),
+            if(product.isAssetImg)
+              Image.asset(product.imageAsset, fit: .cover,)
+            else
+              Image.network(product.imageAsset, fit: .cover,),
             Positioned(
               left: 14,
               right: 10,

@@ -30,7 +30,7 @@ class AppData {
       id: 'green-coat',
       name: StringConst.greenCoat,
       price: 120.99,
-      imageAsset: AssetRes.greenCoat,
+      imageAsset: 'https://images.unsplash.com/photo-1536896407451-6e3dd976edd1?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       description: StringConst.productDescription,
       sizes: [
         StringConst.sizeS,
@@ -45,7 +45,7 @@ class AppData {
       id: 'red-coat',
       name: StringConst.redCoat,
       price: 120.99,
-      imageAsset: AssetRes.redCoat,
+      imageAsset: 'https://images.unsplash.com/photo-1557053910-d9eadeed1c58?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       description: StringConst.productDescription,
       sizes: [
         StringConst.sizeS,
@@ -70,6 +70,7 @@ class AppData {
         StringConst.sizeXxl,
       ],
       categoryId: 'suit',
+      isAssetImg: true
     ),
   ];
 
