@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:style_hub/core/motion_constants.dart';
 import 'package:style_hub/presentation/screens/cart_screen.dart';
 import 'package:style_hub/presentation/screens/home_screen.dart';
 import 'package:style_hub/presentation/screens/like_screen.dart';
@@ -53,7 +55,32 @@ GoRouter router = GoRouter(
     ),
     GoRoute(
       path: '${NamedRoutes.productDetail.routeName}/:id',
-      builder: (ctx, state) => ProductDetailScreen(productId: state.pathParameters['id']!,),
+      pageBuilder: (ctx, state) {
+        final productId = state.pathParameters['id']!;
+        return CustomTransitionPage(
+          key: state.pageKey,
+          transitionDuration: MotionConstants.route,
+          reverseTransitionDuration: MotionConstants.route,
+          child: ProductDetailScreen(productId: productId),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            final curved = CurvedAnimation(
+              parent: animation,
+              curve: MotionConstants.uiCurve,
+              reverseCurve: MotionConstants.uiCurve,
+            );
+            return FadeTransition(
+              opacity: curved,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: MotionConstants.routeSlideOffset,
+                  end: Offset.zero,
+                ).animate(curved),
+                child: child,
+              ),
+            );
+          },
+        );
+      },
     ),
   ],
 );

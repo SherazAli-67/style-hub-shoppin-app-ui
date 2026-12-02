@@ -8,8 +8,10 @@ import 'package:style_hub/core/app_colors.dart';
 import 'package:style_hub/core/app_data.dart';
 import 'package:style_hub/core/app_textstyles.dart';
 import 'package:style_hub/core/asset_res.dart';
+import 'package:style_hub/core/motion_constants.dart';
 import 'package:style_hub/presentation/providers/product_detail_provider.dart';
 import 'package:style_hub/presentation/widgets/circle_avatar_image.dart';
+import 'package:style_hub/presentation/widgets/pressable_scale.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   final String productId;
@@ -38,11 +40,23 @@ class _ProductDetailView extends StatelessWidget {
         fit: .expand,
         children: [
           Positioned.fill(
-            child:
-            product.isAssetImg ? Image.asset( product.imageAsset,
-              fit: .cover,
-              alignment: .topCenter,)
-                : Image.network(product.imageAsset, fit: .cover, alignment: .center),
+            child: Hero(
+              tag: 'product-image-${product.id}',
+              child: Material(
+                type: .transparency,
+                child: product.isAssetImg
+                    ? Image.asset(
+                        product.imageAsset,
+                        fit: .cover,
+                        alignment: .topCenter,
+                      )
+                    : Image.network(
+                        product.imageAsset,
+                        fit: .cover,
+                        alignment: .center,
+                      ),
+              ),
+            ),
           ),
           Positioned.fill(
             child: DecoratedBox(
@@ -83,7 +97,7 @@ class _ProductDetailView extends StatelessWidget {
                       Text(product.description, style: AppTextStyles.descriptionBody, maxLines: 4, overflow: .ellipsis,),
                     ],
                   ),
-                  _buildFooter(provider),
+                  _buildFooter(context, provider),
                 ],
               ),
             ),
@@ -114,16 +128,20 @@ class _ProductDetailView extends StatelessWidget {
         final isSelected = provider.selectedSize == size;
         return GestureDetector(
           onTap: () => provider.selectSize(size),
-          child: Container(
+          child: AnimatedContainer(
+            duration: MotionConstants.standard,
+            curve: MotionConstants.uiCurve,
             decoration: BoxDecoration(
               color: isSelected ? AppColors.sizeSelected : const Color(0x00000000),
               borderRadius: .circular(NumberConstant.sizeChipRadius),
               border: .all(color: AppColors.sizeBorder, width: 2),
             ),
             padding: .symmetric(horizontal: 12, vertical: 8),
-            child: Text(
-              size,
+            child: AnimatedDefaultTextStyle(
+              duration: MotionConstants.standard,
+              curve: MotionConstants.uiCurve,
               style: isSelected ? AppTextStyles.sizeLabelSelected : AppTextStyles.sizeLabel,
+              child: Text(size),
             ),
           ),
         );
@@ -131,7 +149,7 @@ class _ProductDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildFooter(ProductDetailProvider provider) {
+  Widget _buildFooter(BuildContext context, ProductDetailProvider provider) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.footerBar,
@@ -154,7 +172,17 @@ class _ProductDetailView extends StatelessWidget {
                 onTap: provider.decrementQuantity,
                 child: SvgPicture.asset(AssetRes.icMinusCircle,),
               ),
-              Text('${provider.quantity}', style: AppTextStyles.quantity,),
+              TweenAnimationBuilder<double>(
+                key: ValueKey(provider.quantity),
+                tween: Tween(begin: 1.15, end: 1),
+                duration: MotionConstants.micro,
+                curve: MotionConstants.bounceCurve,
+                builder: (context, scale, child) => Transform.scale(
+                  scale: scale,
+                  child: child,
+                ),
+                child: Text('${provider.quantity}', style: AppTextStyles.quantity,),
+              ),
               GestureDetector(
                 onTap: provider.incrementQuantity,
                 child: SvgPicture.asset(AssetRes.icPlusCircle,),
@@ -162,13 +190,26 @@ class _ProductDetailView extends StatelessWidget {
             ],
           ),
           const Spacer(),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.addToCartFill,
-              borderRadius: .circular(NumberConstant.addToCartRadius),
+          PressableScale(
+            onTap: () {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text('${provider.product.name} added to cart'),
+                    behavior: .floating,
+                    duration: const Duration(seconds: 2),
+                  ),
+                );
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.addToCartFill,
+                borderRadius: .circular(NumberConstant.addToCartRadius),
+              ),
+              padding: .symmetric(horizontal: 40, vertical: 20),
+              child: Text(StringConst.addToCart, style: AppTextStyles.addToCart,),
             ),
-            padding: .symmetric(horizontal: 40, vertical: 20),
-            child: Text(StringConst.addToCart, style: AppTextStyles.addToCart,),
           ),
         ],
       ),
