@@ -26,7 +26,8 @@ class WelcomeScreen extends StatelessWidget {
                 spacing: 19,
                 children: [
                   _buildTitle(),
-                  Text(StringConst.welcomeTagline, style: AppTextStyles.welcomeSubtitle, textAlign: .center,),
+                  //welcomeTagline
+                  Text('', style: AppTextStyles.welcomeSubtitle, textAlign: .center,),
                 ],
               ),
               _buildCtaButton(context),
@@ -44,7 +45,7 @@ class WelcomeScreen extends StatelessWidget {
         Expanded(
           child: ClipRRect(
             borderRadius: .circular(NumberConstant.welcomePillRadius),
-            child: Image.asset(AssetRes.welcomeImg1, fit: .cover, width: double.infinity, height: double.infinity,),
+            //welcomeImg1, fit.cover, width.infinity, height.infinity
           ),
         ),
         Expanded(
@@ -55,13 +56,13 @@ class WelcomeScreen extends StatelessWidget {
                 flex: 311,
                 child: ClipRRect(
                   borderRadius: .circular(NumberConstant.welcomePillRadius),
-                  child: Image.asset(AssetRes.welcomeImg2, fit: .cover, width: double.infinity, height: double.infinity,),
+                  //welcomeImg2, fit.cover, height.infinity
                 ),
               ),
               Expanded(
                 flex: 181,
                 child: ClipOval(
-                  child: Image.asset(AssetRes.welcomeImg3, fit: .cover, width: double.infinity, height: double.infinity,),
+                  //welcomeImg3, fit.cover, height.infinity
                 ),
               ),
             ],
@@ -75,8 +76,10 @@ class WelcomeScreen extends StatelessWidget {
     return Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: StringConst.welcomeTo, style: AppTextStyles.welcomeTitle,),
-          TextSpan(text: StringConst.appTitle, style: AppTextStyles.welcomeTitleAccent,),
+          //StringConst.welcomeTo
+          TextSpan(text: '', style: AppTextStyles.welcomeTitle,),
+          //StringConst.appTitle
+          TextSpan(text: '', style: AppTextStyles.welcomeTitleAccent,),
         ],
       ),
       textAlign: .start,
@@ -89,8 +92,8 @@ class WelcomeScreen extends StatelessWidget {
       child: Stack(
         alignment: .center,
         children: [
-          SvgPicture.asset(AssetRes.icWelcomeCtaBg,),
-          SvgPicture.asset(AssetRes.icArrowRight,),
+          // SvgPicture.asset(AssetRes.icWelcomeCtaBg,),
+          // SvgPicture.asset(AssetRes.icArrowRight,),
         ],
       ),
     );

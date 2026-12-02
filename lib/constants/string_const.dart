@@ -4,7 +4,7 @@ class StringConst {
   static const welcomeTo = 'Welcome to ';
   static const welcomeTagline = 'Discover your fashion identity & shop the latest trend';
   static const welcome = 'Welcome';
-  static const hiUser = 'Hii Alina!';
+  static const hiUser = 'Hii Sheraz!';
   static const search = 'Search';
   static const newCollections = 'New Collections';
   static const promoSubtitle = 'discount 50% for every first transactions';
