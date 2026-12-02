@@ -1,3 +1,37 @@
 class StringConst {
   static const appTitle = 'StyleHub';
+  static const appFontFamily = 'PlusJakartaSans';
+  static const welcomeTo = 'Welcome to ';
+  static const welcomeTagline = 'Discover your fashion identity & shop the latest trend';
+  static const welcome = 'Welcome';
+  static const hiUser = 'Hii Alina!';
+  static const search = 'Search';
+  static const newCollections = 'New Collections';
+  static const promoSubtitle = 'discount 50% for every first transactions';
+  static const buyNow = 'Buy Now';
+  static const popularSales = 'Popular Sales';
+  static const seeAll = 'See All';
+  static const home = 'Home';
+  static const menu = 'Menu';
+  static const cart = 'Cart';
+  static const like = 'Like';
+  static const suit = 'Suit';
+  static const frock = 'Frock';
+  static const kids = 'Kids';
+  static const tShirt = 'T-Shirt';
+  static const productDetail = 'Product Detail';
+  static const description = 'Description';
+  static const addToCart = 'Add to Cart';
+  static const sizeS = 'S';
+  static const sizeM = 'M';
+  static const sizeL = 'L';
+  static const sizeXl = 'XL';
+  static const sizeXxl = 'XXL';
+  static const greenCoat = 'Green Coat';
+  static const redCoat = 'Red Coat';
+  static const elegantGoldenSatinSuit = 'Elegant Golden Satin Suit';
+  static const productDescription = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras nec feugiat tellus, et mollis libero. Suspendisse auctor bibendum lorem. Cras commodo sodales massa. Vestibulum sit amet leo malesuada, laoreet sapien ut, euismod ex. In hac habitasse platea dictumst.';
+  static const menuPlaceholder = 'Menu';
+  static const cartPlaceholder = 'Cart';
+  static const likePlaceholder = 'Like';
 }
