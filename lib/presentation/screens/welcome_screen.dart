@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:style_hub/constants/number_constant.dart';
 import 'package:style_hub/constants/string_const.dart';
+import 'package:style_hub/core/app_colors.dart';
 import 'package:style_hub/core/app_textstyles.dart';
 import 'package:style_hub/core/asset_res.dart';
 import 'package:style_hub/routing/router.dart';
@@ -13,7 +14,7 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: .white,
+      backgroundColor: AppColors.whiteColor,
       body: SafeArea(
         child: Padding(
           padding: .fromLTRB(NumberConstant.horizontalPadding, 16, NumberConstant.horizontalPadding, 16),
