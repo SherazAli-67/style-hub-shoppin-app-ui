@@ -63,21 +63,19 @@ class HomeScreen extends StatelessWidget {
         Row(
           spacing: 12,
           children: [
-            // CircleAvatarImage(imageAsset: AppData.user.avatarAsset,),
+            CircleAvatarImage(imageAsset: AppData.user.avatarAsset,),
             Column(
               spacing: 2,
               crossAxisAlignment: .start,
               children: [
-                //welcome, homeGreeting
-                Text('', style: AppTextStyles.homeGreeting,),
-                //AppData.user.name
-                Text('', style: AppTextStyles.homeUserName,),
+                Text(StringConst.welcome, style: AppTextStyles.homeGreeting,),
+                Text(AppData.user.name, style: AppTextStyles.homeUserName,),
               ],
             ),
           ],
         ),
         const Spacer(),
-        // SvgPicture.asset(AssetRes.icNotification,),
+        SvgPicture.asset(AssetRes.icNotification,),
       ],
     );
   }
@@ -89,9 +87,8 @@ class HomeScreen extends StatelessWidget {
         Expanded(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              //searchFile
-              color: Colors.transparent,
-              /*borderRadius: .circular(NumberConstant.searchBarRadius),
+              color: AppColors.searchFill,
+              borderRadius: .circular(NumberConstant.searchBarRadius),
               border: .all(color: AppColors.searchBorder),
               boxShadow: [
                 BoxShadow(
@@ -99,19 +96,19 @@ class HomeScreen extends StatelessWidget {
                   blurRadius: 2,
                   offset: const Offset(0, 1),
                 ),
-              ],*/
+              ],
             ),
             child: TextField(
               style: AppTextStyles.searchHint.copyWith(color: AppColors.blackColor),
               cursorColor: AppColors.primaryBrown,
               decoration: InputDecoration(
                 isDense: true,
-                // hintText: StringConst.search,
+                hintText: StringConst.search,
                 hintStyle: AppTextStyles.searchHint,
-                /*prefixIcon: Padding(
+                prefixIcon: Padding(
                   padding: .only(left: 18, right: 10),
                   child: SvgPicture.asset(AssetRes.icSearch,),
-                ),*/
+                ),
                 prefixIconConstraints: const BoxConstraints(),
                 border: .none,
                 enabledBorder: .none,
@@ -123,14 +120,12 @@ class HomeScreen extends StatelessWidget {
         ),
         DecoratedBox(
           decoration: BoxDecoration(
-            //primaryBrown
-            color: Colors.transparent,
+            color: AppColors.primaryBrown,
             borderRadius: .circular(NumberConstant.filterButtonRadius),
           ),
           child: Padding(
             padding: .symmetric(horizontal: 21, vertical: 16),
-            //icFilter
-            // child: SvgPicture.asset(AssetRes.icFilter,),
+            child: SvgPicture.asset(AssetRes.icFilter,),
           ),
         ),
       ],
@@ -150,7 +145,7 @@ class HomeScreen extends StatelessWidget {
               height: double.infinity,
               margin: .only(top: 23),
               decoration: BoxDecoration(
-                // color: AppColors.peachSurface,
+                color: AppColors.peachSurface,
                 borderRadius: .circular(NumberConstant.promoCardRadius),
               ),
               padding: .fromLTRB(29, 21, 140, 16),
@@ -162,33 +157,31 @@ class HomeScreen extends StatelessWidget {
                     spacing: 11,
                     crossAxisAlignment: .start,
                     children: [
-                      //promo.title
-                      Text('', style: AppTextStyles.promoTitle,),
-                      //promo.subtitle
-                      Text('', style: AppTextStyles.promoSubtitle,),
+                      Text(promo.title, style: AppTextStyles.promoTitle,),
+                      Text(promo.subtitle, style: AppTextStyles.promoSubtitle,),
                     ],
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      // color: AppColors.buyNowFill,
+                      color: AppColors.buyNowFill,
                       borderRadius: .circular(15),
                     ),
                     padding: .symmetric(horizontal: 20, vertical: 8),
                     //promo.ctaLabel
-                    child: Text('', style: AppTextStyles.buyNow,),
+                    child: Text(promo.ctaLabel, style: AppTextStyles.buyNow,),
                   ),
                 ],
               ),
             ),
           ),
-         /* Align(
+          Align(
             alignment: .centerRight,
             child: Image.asset(
               promo.imageAsset,
               height: double.infinity,
               fit: .contain,
             ),
-          ),*/
+          ),
         ],
       ),
     );
@@ -197,10 +190,8 @@ class HomeScreen extends StatelessWidget {
   Widget _buildPopularHeader() {
     return Row(
       children: [
-        //StringConst.popularSales
-        Expanded(child: Text('', style: AppTextStyles.sectionTitle,),),
-        //StringConst.seeAll
-        Text('', style: AppTextStyles.seeAll,),
+        Expanded(child: Text(StringConst.popularSales, style: AppTextStyles.sectionTitle,),),
+        Text(StringConst.seeAll, style: AppTextStyles.seeAll,),
       ],
     );
   }
@@ -216,7 +207,7 @@ class HomeScreen extends StatelessWidget {
     return Column(
       spacing: 4,
       children: [
-        /*if (category.includesBackground)
+        if (category.includesBackground)
           SvgPicture.asset(category.iconAsset,)
         else
           Stack(
@@ -225,9 +216,8 @@ class HomeScreen extends StatelessWidget {
               SvgPicture.asset(AssetRes.icCategoryBg,),
               SvgPicture.asset(category.iconAsset,),
             ],
-          ),*/
-        //category.name
-        Text('', style: AppTextStyles.categoryLabel,),
+          ),
+        Text(category.name, style: AppTextStyles.categoryLabel,),
       ],
     );
   }
@@ -255,11 +245,11 @@ class HomeScreen extends StatelessWidget {
         child: Stack(
           fit: .expand,
           children: [
-            // ColoredBox(color: AppColors.productCardBg,),
-            /*if(product.isAssetImg)
+            ColoredBox(color: AppColors.productCardBg,),
+            if(product.isAssetImg)
               Image.asset(product.imageAsset, fit: .cover,)
             else
-              Image.network(product.imageAsset, fit: .cover,),*/
+              Image.network(product.imageAsset, fit: .cover,),
             Positioned(
               left: 14,
               right: 10,
@@ -273,14 +263,12 @@ class HomeScreen extends StatelessWidget {
                       crossAxisAlignment: .start,
                       mainAxisSize: .min,
                       children: [
-                        //product.name,
-                        Text('', style: AppTextStyles.productName,),
-                        //\$${product.price.toStringAsFixed(2)}
-                        Text('', style: AppTextStyles.productPrice,),
+                        Text(product.name, style: AppTextStyles.productName,),
+                        Text('\$${product.price.toStringAsFixed(2)}', style: AppTextStyles.productPrice,),
                       ],
                     ),
                   ),
-                  // SvgPicture.asset(AssetRes.icPlusSquare,),
+                  SvgPicture.asset(AssetRes.icPlusSquare,),
                 ],
               ),
             ),

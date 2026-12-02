@@ -8,7 +8,7 @@ import 'package:style_hub/presentation/screens/welcome_screen.dart';
 import 'package:style_hub/presentation/widgets/bottom_nav_shell.dart';
 
 GoRouter router = GoRouter(
-  initialLocation: NamedRoutes.home.routeName,
+  initialLocation: NamedRoutes.welcome.routeName,
   routes: [
     GoRoute(
       path: NamedRoutes.welcome.routeName,

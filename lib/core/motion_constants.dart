@@ -1,0 +1,13 @@
+import 'package:flutter/animation.dart';
+
+class MotionConstants {
+  static const Duration micro = Duration(milliseconds: 200);
+  static const Duration standard = Duration(milliseconds: 300);
+  static const Duration entrance = Duration(milliseconds: 450);
+  static const Duration welcomeEntrance = Duration(milliseconds: 750);
+
+  static const Curve uiCurve = Curves.easeOutCubic;
+
+  static const double pressScale = 0.96;
+  static const Offset entranceSlideOffset = Offset(0, 0.06);
+}
